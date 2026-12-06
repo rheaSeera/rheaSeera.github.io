@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rhea Seeralan · RheaEats</title>
+<meta name="description" content="Personal website and resume, served food-delivery style." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #111111;
+    --muted: #6b6b6b;
+    --line: #ececec;
+    --chip: #f3f3f3;
+    --accent: #06c167;      /* "delivery green" */
+    --accent-ink: #ffffff;
+    --warm: #ff6b35;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(0,0,0,.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Top bar ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .top-row { display: flex; align-items: center; gap: 16px; height: 72px; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -.5px; white-space: nowrap; }
+  .logo span { color: var(--accent); }
+  .deliver {
+    display: flex; align-items: center; gap: 8px; background: var(--chip);
+    padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  }
+  .deliver small { color: var(--muted); font-weight: 500; }
+  .search {
+    flex: 1; position: relative; display: flex; align-items: center;
+    background: var(--chip); border-radius: 999px; padding: 0 16px; height: 46px;
+  }
+  .search input {
+    flex: 1; border: 0; background: transparent; font-size: 16px; outline: none; padding-left: 10px; color: var(--ink);
+  }
+  .search:focus-within { box-shadow: 0 0 0 2px var(--ink) inset; background: #fff; }
+  .suggest {
+    position: absolute; top: 54px; left: 0; right: 0; background: #fff; border-radius: 14px;
+    box-shadow: var(--shadow); border: 1px solid var(--line); padding: 8px; display: none; max-height: 360px; overflow: auto;
+  }
+  .suggest.show { display: block; }
+  .suggest .label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); padding: 8px 10px 4px; }
+  .suggest button {
+    display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
+    padding: 10px; border-radius: 10px;
+  }
+  .suggest button:hover, .suggest button.active { background: var(--chip); }
+  .suggest .s-emoji { font-size: 22px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--chip); border-radius: 10px; }
+  .suggest .s-sub { font-size: 13px; color: var(--muted); }
+  .bag-btn {
+    position: relative; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px;
+    font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+  }
+  .bag-count {
+    background: var(--accent); color: #fff; font-size: 12px; min-width: 20px; height: 20px; border-radius: 999px;
+    display: grid; place-items: center; padding: 0 6px;
+  }
+
+  /* ---------- Hero / promo ---------- */
+  .hero {
+    margin: 24px 0; border-radius: 24px; overflow: hidden; position: relative;
+    background: linear-gradient(120deg, #0b3d2e 0%, #06c167 100%); color: #fff;
+    display: grid; grid-template-columns: 1.3fr 1fr; min-height: 260px;
+  }
+  .hero-text { padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .hero-text .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
+  .hero-text h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -1px; }
+  .hero-text p { opacity: .92; max-width: 46ch; }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .btn {
+    background: #fff; color: var(--ink); padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; }
+  .hero-art { position: relative; display: grid; place-items: center; }
+  .avatar {
+    width: 190px; height: 190px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+    font-size: 90px; box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden; border: 6px solid rgba(255,255,255,.5);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .float { position: absolute; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow); }
+  .float.f1 { top: 34px; right: 30px; }
+  .float.f2 { bottom: 36px; left: 20px; }
+
+  /* ---------- Category chips ---------- */
+  .cats { display: flex; gap: 22px; overflow-x: auto; padding: 8px 2px 18px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 76px; font-size: 13px; font-weight: 600; }
+  .cat .bubble {
+    width: 66px; height: 66px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; font-size: 30px;
+    transition: transform .15s, background .15s, box-shadow .15s;
+  }
+  .cat:hover .bubble { transform: translateY(-3px); }
+  .cat.active .bubble { background: #e6f9ef; box-shadow: 0 0 0 2px var(--accent) inset; }
+  .cat.active { color: #038a48; }
+
+  /* ---------- Filter pills ---------- */
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pill { background: var(--chip); padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .pill.active { background: var(--ink); color: #fff; }
+
+  /* ---------- Sections & cards ---------- */
+  section.row { margin: 28px 0 8px; }
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .row-head h2 { font-size: 24px; letter-spacing: -.4px; }
+  .row-head p { color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+  .card { text-align: left; display: flex; flex-direction: column; gap: 10px; border-radius: var(--radius); transition: transform .15s; }
+  .card:hover { transform: translateY(-3px); }
+  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .thumb {
+    height: 150px; border-radius: var(--radius); display: grid; place-items: center; font-size: 64px; position: relative; overflow: hidden;
+  }
+  .thumb .badge {
+    position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .thumb .heart {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.9);
+    display: grid; place-items: center; font-size: 16px;
+  }
+  .card-title { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+  .card-title h3 { font-size: 16px; line-height: 1.25; }
+  .rating { background: var(--chip); border-radius: 999px; font-size: 12px; font-weight: 700; padding: 4px 9px; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: -6px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty div { font-size: 56px; margin-bottom: 8px; }
+
+  /* Featured horizontal scroller */
+  .scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: 22px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .scroller .card { scroll-snap-align: start; }
+  .scroller .thumb { height: 170px; }
+
+  /* ---------- Modal (store page) ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; display: none;
+    align-items: flex-end; justify-content: center; padding: 0;
+  }
+  .overlay.show { display: flex; }
+  @media (min-width: 720px) { .overlay { align-items: center; padding: 30px; } }
+  .sheet {
+    background: #fff; width: 100%; max-width: 680px; max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0;
+    animation: up .25s ease-out;
+  }
+  @media (min-width: 720px) { .sheet { border-radius: 22px; } }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sheet-hero { height: 190px; display: grid; place-items: center; font-size: 96px; position: relative; }
+  .close {
+    position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fff;
+    font-size: 20px; box-shadow: var(--shadow); display: grid; place-items: center;
+  }
+  .sheet-body { padding: 22px 26px 28px; }
+  .sheet-body h2 { font-size: 28px; letter-spacing: -.5px; line-height: 1.15; }
+  .sheet-sub { color: var(--muted); margin-top: 4px; }
+  .info-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .info-pills span { background: var(--chip); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .sheet-body .desc { margin-bottom: 18px; }
+  .menu-h { font-size: 18px; margin: 18px 0 8px; }
+  .menu-item { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); align-items: flex-start; }
+  .menu-item .mi-emoji { font-size: 24px; width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: var(--chip); border-radius: 12px; }
+  .menu-item p { font-size: 15px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .tags span { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+  .add-btn {
+    margin-top: 20px; width: 100%; background: var(--ink); color: #fff; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .add-btn.added { background: var(--accent); }
+  .ext-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #038a48; }
+
+  /* ---------- Bag drawer ---------- */
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; z-index: 60;
+    box-shadow: -10px 0 40px rgba(0,0,0,.15); transform: translateX(100%); transition: transform .25s ease;
+    display: flex; flex-direction: column;
+  }
+  .drawer.show { transform: none; }
+  .drawer-head { padding: 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .drawer-head h3 { font-size: 22px; }
+  .drawer-list { flex: 1; overflow: auto; padding: 8px 22px; }
+  .bag-item { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .bag-item .e { font-size: 26px; }
+  .bag-item .t { flex: 1; font-weight: 600; font-size: 15px; }
+  .bag-item .t small { display: block; color: var(--muted); font-weight: 500; }
+  .bag-item button { color: var(--muted); font-size: 13px; text-decoration: underline; }
+  .drawer-foot { padding: 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .drawer-foot .total { display: flex; justify-content: space-between; font-weight: 700; }
+  .checkout { background: var(--accent); color: #fff; text-align: center; padding: 16px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 55; display: none; }
+  .scrim.show { display: block; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); background: var(--ink); color: #fff;
+    padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; z-index: 70; transition: transform .25s;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer { margin: 60px 0 0; padding: 30px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .deliver { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-art { display: none; }
+    .hero-text { padding: 30px 24px; }
+  }
+  @media (max-width: 560px) {
+    .top-row { flex-wrap: wrap; height: auto; padding: 12px 20px; }
+    .search { order: 3; flex-basis: 100%; }
+    .logo { flex: 1; }
+    .bag-btn .bag-label { display: none; }
+    .scroller { grid-auto-columns: 85%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* ================= Sleek theme ================= */
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px; letter-spacing: -.01em; color: #0f0f0f;
+  }
+  :root { --line: #efefef; --chip: #f5f5f4; --muted: #737373; --radius: 14px; }
+  header.top { background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(14px); }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -.04em; }
+  .deliver, .pill, .rating, .info-pills span { font-weight: 500; }
+  .search { height: 44px; border: 1px solid transparent; }
+  .search input { font-size: 15px; font-family: inherit; }
+  .bag-btn { font-weight: 500; padding: 11px 16px; }
+
+  .hero {
+    background:
+      radial-gradient(600px 300px at 85% 30%, rgba(6,193,103,.35), transparent 60%),
+      radial-gradient(400px 260px at 10% 110%, rgba(6,193,103,.18), transparent 60%),
+      #0e0f0f;
+    border-radius: 22px;
+  }
+  .hero-text .eyebrow { font-weight: 600; font-size: 12px; letter-spacing: .14em; color: #5fe3a1; opacity: 1; }
+  .hero-text h1 { font-weight: 600; letter-spacing: -.035em; }
+  .hero-text p { color: rgba(255,255,255,.72); opacity: 1; font-size: 16px; }
+  .btn { font-weight: 600; font-size: 14px; padding: 11px 18px; }
+  .btn.ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+  .avatar { width: 170px; height: 170px; font-size: 80px; border: 1px solid rgba(255,255,255,.2); background: #1a1c1b; box-shadow: 0 0 0 10px rgba(255,255,255,.04), 0 30px 60px rgba(0,0,0,.4); }
+  .float { font-weight: 600; font-size: 12px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; }
+
+  .cat { font-weight: 500; font-size: 12.5px; color: #404040; gap: 10px; }
+  .cat .bubble { width: 58px; height: 58px; font-size: 26px; background: #fff; border: 1px solid var(--line); }
+  .cat.active .bubble { background: #0f0f0f; box-shadow: none; border-color: #0f0f0f; }
+  .cat.active { color: #0f0f0f; font-weight: 600; }
+
+  .row-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+  .row-head p { font-size: 13px; }
+  .thumb { font-size: 52px; border: 1px solid rgba(0,0,0,.04); }
+  .thumb .badge { font-weight: 600; font-size: 11px; background: #0f0f0f; letter-spacing: .01em; }
+  .thumb .heart { width: 30px; height: 30px; font-size: 14px; }
+  .card-title h3 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
+  .rating { font-size: 11.5px; }
+  .meta { font-size: 13px; }
+  .meta b { font-weight: 500; }
+
+  .sheet-body h2 { font-weight: 600; letter-spacing: -.035em; font-size: 26px; }
+  .menu-h { font-weight: 600; font-size: 16px; letter-spacing: -.02em; }
+  .menu-item p { font-size: 14.5px; color: #262626; }
+  .add-btn, .checkout { font-weight: 600; font-size: 15px; border-radius: 12px; }
+  .drawer-head h3 { font-weight: 600; letter-spacing: -.03em; }
+  .toast { font-weight: 500; }
+  .suggest { border-radius: 12px; }
+</style>
+</head>
+<body>
+
+<!--
+  =====================================================================
+   ✏️  HOW TO EDIT THIS SITE
+   All of your info lives in the "PROFILE" and "MENU" sections inside the
+   <script> tag near the bottom of this file. Change the text there and
+   the whole site updates. You don't need to touch the HTML or CSS.
+  =====================================================================
+-->
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="logo" id="logo">Rhea<span>Eats</span></div>
+    <div class="deliver" id="deliver">📍 <span id="schoolName">UIUC</span> <small>· Now</small></div>
+    <div class="search" id="searchBox">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="What are you craving?" autocomplete="off" aria-label="Search my experience" />
+      <div class="suggest" id="suggest" role="listbox"></div>
+    </div>
+    <button class="bag-btn" id="bagBtn" aria-label="Open your order">🛍️ <span class="bag-label">Order</span> <span class="bag-count" id="bagCount">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="eyebrow" id="heroEyebrow">Now delivering</div>
+      <h1 id="heroTitle">Hi, I'm Rhea Seeralan 👋</h1>
+      <p id="heroBlurb">Student, builder, and problem solver. Browse the menu to see my experience, projects, and skills.</p>
+      <div class="hero-ctas">
+        <button class="btn" id="browseBtn">Browse the menu ↓</button>
+        <a class="btn ghost" id="resumeLink" href="#" target="_blank" rel="noopener">📄 Resume</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="avatar" id="avatar">🧑‍🎓</div>
+      <div class="float f1" id="float1">⭐ 4.9 · Hire-ready</div>
+      <div class="float f2" id="float2">🎓 Class of 2029</div>
+    </div>
+  </div>
+
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+
+  <section class="row" id="featuredRow">
+    <div class="row-head"><h2>⭐ Featured picks</h2><p>Most popular right now</p></div>
+    <div class="scroller" id="featured"></div>
+  </section>
+
+  <section class="row" id="menu">
+    <div class="row-head"><h2 id="allTitle">All items</h2><p id="countLabel"></p></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footName">© Your Name</span>
+    <span id="footLinks"></span>
+  </div>
+</footer>
+
+<!-- Store page modal -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="sheet"></div>
+</div>
+
+<!-- Order drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="drawer-head"><h3>Your order 🛍️</h3><button class="close" style="position:static" id="drawerClose" aria-label="Close">✕</button></div>
+  <div class="drawer-list" id="bagList"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Delivery fee</span><span>$0.00 — I'm free to chat!</span></div>
+    <a class="checkout" id="checkout" href="#">Check out → Contact me</a>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   PROFILE — your basic info. Edit these!
+   ===================================================================== */
+const PROFILE = {
+  name: "Rhea Seeralan",
+  brand: "RheaEats",                 // shows top-left
+  school: "UIUC",
+  tagline: "Computer Science student at the University of Illinois Urbana-Champaign building AI systems, wearables and full-stack web apps. Browse the menu to see what I've been cooking.",
+  gradYear: "Class of 2029",
+  avatar: "👩‍💻",                   // an emoji, or a photo path like "me.jpg"
+  email: "rheaseeralan@gmail.com",
+  linkedin: "",                      // paste your LinkedIn URL here, e.g. "https://www.linkedin.com/in/yourname"
+  github: "",                        // leave "" to hide
+  resumeUrl: "resume.pdf",
+};
+
+/* =====================================================================
+   CATEGORIES — the round icons under the banner
+   ===================================================================== */
+const CATEGORIES = [
+  { id: "all",        label: "All",          emoji: "🍽️" },
+  { id: "education",  label: "Education",    emoji: "🎓" },
+  { id: "research",   label: "Research",     emoji: "🔬" },
+  { id: "projects",   label: "Projects",     emoji: "🛠️" },
+  { id: "involvement",label: "Involvement",  emoji: "🌟" },
+  { id: "awards",     label: "Awards",       emoji: "🏆" },
+  { id: "skills",     label: "Skills",       emoji: "🧠" },
+  { id: "contact",    label: "Contact",      emoji: "📬" },
+];
+
+/* =====================================================================
+   MENU — each item is a "restaurant" card.
+     title, where, when, category, emoji, color, badge, featured,
+     summary, menu (bullet points), tags (searchable), link (optional)
+   ===================================================================== */
+const MENU = [
+  {
+    title: "University of Illinois Urbana-Champaign", where: "B.S. Computer Science", when: "Expected May 2029",
+    category: "education", emoji: "🎓", color: "#fde8dc", badge: "4.0 GPA", featured: true,
+    summary: "Studying Computer Science at UIUC in Urbana, IL.",
+    menu: [
+      "GPA: 4.0 / 4.0",
+      "Bachelor of Science in Computer Science, Urbana, IL",
+      "Member of ACM @ UIUC (Infrastructure committee)",
+    ],
+    tags: ["UIUC", "Illinois", "Computer Science", "GPA"],
+  },
+  {
+    title: "Human Computer Integration Lab", where: "University of Chicago · Research Assistant", when: "May – Aug 2025",
+    category: "research", emoji: "⚡", color: "#e8f0fe", badge: "Best Paper", featured: true,
+    summary: "Built AI that turns spoken commands into real-time muscle stimulation for a wearable system.",
+    menu: [
+      "Developed a locally-run AI system translating audio commands into real-time electrical stimulation signals for a Generative Electrical Muscle Stimulation (EMS) wearable system",
+      "Designed human-AI interaction pipelines for assistive wearable computing systems",
+      "Co-authored a paper submitted to ACM CHI (Human Factors in Computing Systems), awarded Best Paper distinction",
+    ],
+    tags: ["AI", "Wearables", "EMS", "HCI", "Python", "Research", "Chicago"],
+  },
+  {
+    title: "Nutrition Outreach AI", where: "Northeastern Illinois University · Research Assistant", when: "Sep 2024 – Mar 2025",
+    category: "research", emoji: "🥕", color: "#e6f9ef", badge: "+40% engagement",
+    summary: "Used sentiment analysis to help AI-driven outreach reach nutrition-insecure communities.",
+    menu: [
+      "Built sentiment analysis models to optimize AI-driven outreach for nutrition-insecure communities",
+      "Improved engagement effectiveness by 40% through content optimization techniques",
+    ],
+    tags: ["NLP", "Sentiment analysis", "Machine learning", "scikit-learn", "pandas", "Python", "Research", "Chicago"],
+  },
+  {
+    title: "Health Literacy Chatbot", where: "Loyola University Chicago · Research Assistant", when: "May – Aug 2024",
+    category: "research", emoji: "💬", color: "#fce4ec",
+    summary: "An AI chatbot that teaches breast cancer basics in plain, easy-to-read language.",
+    menu: [
+      "Developed an AI-powered breast cancer education chatbot to improve health literacy for low-literacy users",
+    ],
+    tags: ["AI", "Chatbot", "NLP", "Health", "Research", "Chicago"],
+  },
+  {
+    title: "SODA Platform", where: "Student Organ Donation Advocates · Full-Stack App", when: "React · Node.js · Express",
+    category: "projects", emoji: "🫀", color: "#ffe9e9", featured: true,
+    summary: "A full-stack web platform that runs organ donation advocacy work across student clubs.",
+    menu: [
+      "Built and deployed a full-stack web platform to manage organ donation advocacy operations, including member authentication, event coordination, and internal communication workflows",
+      "Implemented a responsive frontend with dynamic state management for real-time updates to meetings, announcements, and organizational content",
+      "Designed the system to focus on multi-club collaboration and streamline communication across student organizations",
+    ],
+    tags: ["React", "Node.js", "Express", "JavaScript", "Full-stack", "Authentication", "Web"],
+  },
+  {
+    title: "ACM Infra · Funding Requests", where: "ACM @ UIUC · Infrastructure Committee", when: "Now cooking",
+    category: "involvement", emoji: "🏗️", color: "#e0f7fa", badge: "In progress", featured: true,
+    summary: "Building the funding requests page for the ACM websites as part of the Infra team.",
+    menu: [
+      "Member of ACM Infra, the team that builds and maintains ACM @ UIUC's web infrastructure",
+      "Currently building a funding requests page for the ACM websites",
+    ],
+    tags: ["ACM", "Infra", "Web", "Full-stack", "Open source", "UIUC"],
+  },
+  {
+    title: "This Website!", where: "Personal Project", when: "2026",
+    category: "projects", emoji: "🍔", color: "#fff8d6",
+    summary: "My personal site, designed like a food-delivery app. You're using it right now.",
+    menu: ["Built with HTML, CSS and JavaScript", "Live \"What are you craving?\" search with suggestions", "Category filters and an \"order\" bag that turns into an email"],
+    tags: ["HTML/CSS", "JavaScript", "Web design"],
+  },
+  {
+    title: "ACM CHI Best Paper Award", where: "Conference on Human Factors in Computing Systems", when: "2025",
+    category: "awards", emoji: "🏆", color: "#fff3e0", badge: "Award",
+    summary: "Best Paper Award for co-authored research from the University of Chicago Human Computer Integration Lab.",
+    menu: ["Recognized at ACM CHI, one of the top conferences in human-computer interaction", "Based on generative EMS wearable research"],
+    tags: ["Award", "CHI", "HCI", "Research"],
+  },
+  {
+    title: "Provisional Patent", where: "Weeping Wick Vent and Access Port", when: "Filed Oct 29, 2025",
+    category: "awards", emoji: "📜", color: "#ede7f6", badge: "Co-inventor",
+    summary: "Co-inventor on a provisional U.S. patent application.",
+    menu: ["U.S. Application No. 63/907,743, filed October 29, 2025", "Role: Co-inventor"],
+    tags: ["Patent", "Invention"],
+  },
+  {
+    title: "Languages", where: "What I code in", when: "5 on the menu",
+    category: "skills", emoji: "💻", color: "#e3f2fd",
+    summary: "Programming languages I work with.",
+    menu: ["Python", "Java", "C++", "C#", "JavaScript"],
+    tags: ["Python", "Java", "C++", "C#", "JavaScript"],
+  },
+  {
+    title: "Frameworks & Tools", where: "Web + cloud", when: "Full-stack",
+    category: "skills", emoji: "🧰", color: "#e8f5e9",
+    summary: "What I build web apps with.",
+    menu: ["React · Node.js · Express", "AWS · Git", "HTML/CSS"],
+    tags: ["React", "Node.js", "Express", "AWS", "Git", "HTML/CSS"],
+  },
+  {
+    title: "ML / AI", where: "Data + language", when: "Research-tested",
+    category: "skills", emoji: "🤖", color: "#f3e8ff",
+    summary: "Machine learning and NLP tools I've used in research.",
+    menu: ["Natural Language Processing (NLP)", "pandas · scikit-learn", "BeautifulSoup (web scraping)"],
+    tags: ["NLP", "pandas", "scikit-learn", "BeautifulSoup", "Machine learning", "AI"],
+  },
+  {
+    title: "Systems", where: "Building blocks", when: "Under the hood",
+    category: "skills", emoji: "⚙️", color: "#eceff1",
+    summary: "Systems and engineering experience.",
+    menu: ["API design", "Full-stack development", "Unreal Engine (C++)"],
+    tags: ["API design", "Full-stack", "Unreal Engine", "C++", "Game dev"],
+  },
+];
+
+/* =====================================================================
+   (You usually don't need to edit below this line)
+   ===================================================================== */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const catOf = (id) => CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
+
+// Contact card is generated from PROFILE so it's always in sync
+MENU.push({
+  title: "Get in touch", where: "Order a coffee chat", when: "Replies in ~24 hrs",
+  category: "contact", emoji: "📬", color: "#e6f9ef", badge: "Open now",
+  summary: "The fastest way to reach me.",
+  menu: [
+    `Email: <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`,
+    PROFILE.linkedin && `LinkedIn: <a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">${esc(PROFILE.linkedin.replace(/^https?:\/\//, ""))}</a>`,
+    PROFILE.github && `GitHub: <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${esc(PROFILE.github.replace(/^https?:\/\//, ""))}</a>`,
+  ].filter(Boolean),
+  html: true,
+  tags: ["Email", "LinkedIn", "Contact", "Hire"],
+});
+MENU.forEach((m, i) => (m.id = i));
+
+const state = { cat: "all", query: "", bag: [] };
+
+/* ---------- Profile ---------- */
+function applyProfile() {
+  document.title = `${PROFILE.name} · ${PROFILE.brand}`;
+  const brand = PROFILE.brand.match(/^(.*?)(Eats)$/i);
+  $("#logo").innerHTML = brand ? `${esc(brand[1])}<span>${esc(brand[2])}</span>` : esc(PROFILE.brand);
+  $("#schoolName").textContent = PROFILE.school;
+  $("#heroEyebrow").textContent = `Now delivering from ${PROFILE.school}`;
+  $("#heroTitle").textContent = `Hi, I'm ${PROFILE.name} 👋`;
+  $("#heroBlurb").textContent = PROFILE.tagline;
+  $("#float2").textContent = `🎓 ${PROFILE.gradYear}`;
+  const isImg = /\.(png|jpe?g|webp|gif|svg)$/i.test(PROFILE.avatar);
+  $("#avatar").innerHTML = isImg ? `<img src="${esc(PROFILE.avatar)}" alt="${esc(PROFILE.name)}">` : esc(PROFILE.avatar);
+  if (PROFILE.resumeUrl) $("#resumeLink").href = PROFILE.resumeUrl; else $("#resumeLink").style.display = "none";
+  $("#footName").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
+  $("#footLinks").innerHTML = [
+    `<a href="mailto:${esc(PROFILE.email)}">Email</a>`,
+    PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+    PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub</a>`,
+  ].filter(Boolean).join(" · ");
+}
+
+/* ---------- Categories ---------- */
+function renderCats() {
+  $("#cats").innerHTML = CATEGORIES.map((c) => `
+    <button class="cat ${state.cat === c.id ? "active" : ""}" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">
+      <span class="bubble">${c.emoji}</span>${esc(c.label)}
+    </button>`).join("");
+}
+$("#cats").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  state.cat = b.dataset.cat; state.query = ""; $("#q").value = "";
+  renderCats(); renderGrid();
+  document.getElementById("menu").scrollIntoView({ block: "start" });
+});
+
+/* ---------- Cards ---------- */
+function rating(m) { // playful fake "rating" derived from the item
+  return (4.7 + ((m.title.length + m.menu.length) % 4) / 10).toFixed(1);
+}
+function card(m) {
+  return `
+    <button class="card" data-id="${m.id}" aria-label="Open ${esc(m.title)}">
+      <div class="thumb" style="background:${esc(m.color)}">
+        ${m.badge ? `<span class="badge">${esc(m.badge)}</span>` : ""}
+        <span class="heart" aria-hidden="true">${state.bag.includes(m.id) ? "💚" : "🤍"}</span>
+        ${m.emoji}
+      </div>
+      <div class="card-title"><h3>${esc(m.title)}</h3><span class="rating">${rating(m)} ★</span></div>
+      <div class="meta"><b>${esc(m.where)}</b> · ${esc(m.when)}</div>
+    </button>`;
+}
+function matches(m, q) {
+  if (!q) return true;
+  const hay = [m.title, m.where, m.when, m.summary, catOf(m.category).label, ...(m.tags || []), ...m.menu]
+    .join(" ").replace(/<[^>]+>/g, "").toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+}
+function filtered() {
+  return MENU.filter((m) => (state.cat === "all" || m.category === state.cat) && matches(m, state.query));
+}
+function renderGrid() {
+  const list = filtered();
+  const c = catOf(state.cat);
+  $("#allTitle").textContent = state.query ? `Results for "${state.query}"` : state.cat === "all" ? "All items" : `${c.emoji} ${c.label}`;
+  $("#countLabel").textContent = `${list.length} ${list.length === 1 ? "spot" : "spots"} open`;
+  $("#grid").innerHTML = list.length ? list.map(card).join("") :
+    `<div class="empty" style="grid-column:1/-1"><div>🥡</div>Nothing on the menu matches that craving.<br>Try "Python", "React" or "AI".</div>`;
+  $("#featuredRow").style.display = state.cat === "all" && !state.query ? "" : "none";
+}
+function renderFeatured() {
+  $("#featured").innerHTML = MENU.filter((m) => m.featured).map(card).join("");
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest(".card[data-id]");
+  if (c) openItem(+c.dataset.id);
+});
+
+/* ---------- Search + suggestions ---------- */
+const q = $("#q"), sug = $("#suggest");
+let active = -1;
+function renderSuggest() {
+  const val = q.value.trim();
+  let html = "";
+  if (!val) {
+    html += `<div class="label">Popular cravings</div>` + CATEGORIES.filter((c) => c.id !== "all").map((c) =>
+      `<button data-scat="${c.id}"><span class="s-emoji">${c.emoji}</span><span>${esc(c.label)}</span></button>`).join("");
+  } else {
+    const hits = MENU.filter((m) => matches(m, val)).slice(0, 6);
+    const tagHits = [...new Set(MENU.flatMap((m) => m.tags || []))].filter((t) => t.toLowerCase().includes(val.toLowerCase())).slice(0, 4);
+    if (hits.length) html += `<div class="label">On the menu</div>` + hits.map((m) =>
+      `<button data-sid="${m.id}"><span class="s-emoji" style="background:${esc(m.color)}">${m.emoji}</span><span><div>${esc(m.title)}</div><div class="s-sub">${esc(m.where)} · ${esc(catOf(m.category).label)}</div></span></button>`).join("");
+    if (tagHits.length) html += `<div class="label">Ingredients</div>` + tagHits.map((t) =>
+      `<button data-stag="${esc(t)}"><span class="s-emoji">🏷️</span><span>${esc(t)}</span></button>`).join("");
+    if (!html) html = `<div class="label">No matches — try "Python" or "React"</div>`;
+  }
+  sug.innerHTML = html; active = -1;
+  sug.classList.add("show");
+}
+q.addEventListener("focus", renderSuggest);
+q.addEventListener("input", () => { renderSuggest(); state.query = q.value.trim(); if (state.query) state.cat = "all"; renderCats(); renderGrid(); });
+q.addEventListener("keydown", (e) => {
+  const items = [...sug.querySelectorAll("button")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); if (!items.length) return;
+    active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((b, i) => b.classList.toggle("active", i === active));
+    items[active].scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    if (active >= 0 && items[active]) items[active].click();
+    else { sug.classList.remove("show"); document.getElementById("menu").scrollIntoView({ block: "start" }); q.blur(); }
+  } else if (e.key === "Escape") { sug.classList.remove("show"); q.blur(); }
+});
+sug.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus while clicking
+sug.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  sug.classList.remove("show"); q.blur();
+  if (b.dataset.scat) { state.cat = b.dataset.scat; state.query = ""; q.value = ""; renderCats(); renderGrid(); document.getElementById("menu").scrollIntoView({ block: "start" }); }
+  else if (b.dataset.sid) openItem(+b.dataset.sid);
+  else if (b.dataset.stag) { q.value = b.dataset.stag; state.query = b.dataset.stag; state.cat = "all"; renderCats(); renderGrid(); document.getElementById("menu").scrollIntoView({ block: "start" }); }
+});
+document.addEventListener("click", (e) => { if (!e.target.closest("#searchBox")) sug.classList.remove("show"); });
+
+/* ---------- Store page modal ---------- */
+const overlay = $("#overlay"), sheet = $("#sheet");
+let lastFocus = null;
+const itemEmojis = ["🥗", "🍜", "🌮", "🍣", "🥐", "🍕", "🧋"];
+function openItem(id) {
+  const m = MENU[id]; if (!m) return;
+  lastFocus = document.activeElement;
+  const inBag = state.bag.includes(id);
+  sheet.innerHTML = `
+    <div class="sheet-hero" style="background:${esc(m.color)}">
+      <button class="close" id="mClose" aria-label="Close">✕</button>${m.emoji}
+    </div>
+    <div class="sheet-body">
+      <h2 id="mTitle">${esc(m.title)}</h2>
+      <div class="sheet-sub">${esc(m.where)}</div>
+      <div class="info-pills">
+        <span>⭐ ${rating(m)}</span><span>🕒 ${esc(m.when)}</span><span>${catOf(m.category).emoji} ${esc(catOf(m.category).label)}</span>
+      </div>
+      <p class="desc">${esc(m.summary)}</p>
+      <h3 class="menu-h">On the menu</h3>
+      ${m.menu.map((t, i) => `<div class="menu-item"><span class="mi-emoji">${itemEmojis[i % itemEmojis.length]}</span><p>${m.html ? t : esc(t)}</p></div>`).join("")}
+      ${m.tags?.length ? `<h3 class="menu-h">Ingredients</h3><div class="tags">${m.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      ${m.link ? `<a class="ext-link" href="${esc(m.link)}" target="_blank" rel="noopener">View it live ↗</a>` : ""}
+      <button class="add-btn ${inBag ? "added" : ""}" id="mAdd" data-id="${id}">
+        <span>${inBag ? "✓ Added to your order" : "Add to order"}</span><span>Free</span>
+      </button>
+    </div>`;
+  overlay.classList.add("show"); overlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#mClose").focus();
+}
+function closeItem() {
+  overlay.classList.remove("show"); overlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  lastFocus?.focus?.();
+}
+overlay.addEventListener("click", (e) => {
+  if (e.target === overlay || e.target.closest("#mClose")) closeItem();
+  const add = e.target.closest("#mAdd");
+  if (add) { toggleBag(+add.dataset.id); openItem(+add.dataset.id); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeItem(); closeBag(); } });
+
+/* ---------- Order bag ---------- */
+function toggleBag(id) {
+  const i = state.bag.indexOf(id);
+  if (i >= 0) { state.bag.splice(i, 1); toast("Removed from your order"); }
+  else { state.bag.push(id); toast(`${MENU[id].emoji} Added "${MENU[id].title}" to your order`); }
+  renderBag(); renderGrid(); renderFeatured();
+}
+function renderBag() {
+  $("#bagCount").textContent = state.bag.length;
+  $("#bagList").innerHTML = state.bag.length ? state.bag.map((id) => {
+    const m = MENU[id];
+    return `<div class="bag-item"><span class="e">${m.emoji}</span><span class="t">${esc(m.title)}<small>${esc(m.where)}</small></span><button data-rm="${id}">Remove</button></div>`;
+  }).join("") : `<div class="empty"><div>🛍️</div>Your order is empty.<br>Add anything that catches your eye!</div>`;
+  const items = state.bag.map((id) => `- ${MENU[id].title} (${MENU[id].where})`).join("\n");
+  const body = `Hi ${PROFILE.name},\n\nI checked out your website and would love to chat about:\n${items || "- (your experience!)"}\n\n`;
+  $("#checkout").href = `mailto:${PROFILE.email}?subject=${encodeURIComponent("Hello from your website!")}&body=${encodeURIComponent(body)}`;
+}
+$("#bagList").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) toggleBag(+b.dataset.rm); });
+function openBag() { $("#drawer").classList.add("show"); $("#scrim").classList.add("show"); }
+function closeBag() { $("#drawer").classList.remove("show"); $("#scrim").classList.remove("show"); }
+$("#bagBtn").addEventListener("click", openBag);
+$("#drawerClose").addEventListener("click", closeBag);
+$("#scrim").addEventListener("click", closeBag);
+
+let toastT;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+$("#browseBtn").addEventListener("click", () => document.getElementById("menu").scrollIntoView({ block: "start" }));
+
+/* ---------- Go! ---------- */
+applyProfile(); renderCats(); renderFeatured(); renderGrid(); renderBag();
+</script>
+</body>
+</html>
