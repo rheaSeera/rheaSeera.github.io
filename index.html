@@ -4,223 +4,222 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rhea Seeralan · RheaEats</title>
-<meta name="description" content="Personal website and resume, served food-delivery style." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+<meta name="description" content="Rhea Seeralan: Computer Science at UIUC. Research, projects and skills, served food-delivery style." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230e0f0f'/><text x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%2306c167' text-anchor='middle'>R</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #ffffff;
-    --ink: #111111;
-    --muted: #6b6b6b;
-    --line: #ececec;
-    --chip: #f3f3f3;
-    --accent: #06c167;      /* "delivery green" */
-    --accent-ink: #ffffff;
-    --warm: #ff6b35;
-    --radius: 16px;
+    --ink: #0f0f0f;
+    --muted: #737373;
+    --line: #efefef;
+    --chip: #f5f5f4;
+    --accent: #06c167;
+    --radius: 14px;
     --shadow: 0 8px 30px rgba(0,0,0,.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.45;
-    -webkit-font-smoothing: antialiased;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px; letter-spacing: -.01em; line-height: 1.45;
+    background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
   }
-  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; letter-spacing: inherit; }
   a { color: inherit; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.125em; }
 
   /* ---------- Top bar ---------- */
   header.top {
-    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.82);
+    backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
   }
   .top-row { display: flex; align-items: center; gap: 16px; height: 72px; }
-  .logo { font-weight: 800; font-size: 22px; letter-spacing: -.5px; white-space: nowrap; }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -.04em; white-space: nowrap; }
   .logo span { color: var(--accent); }
   .deliver {
     display: flex; align-items: center; gap: 8px; background: var(--chip);
-    padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap;
+    padding: 10px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap;
   }
-  .deliver small { color: var(--muted); font-weight: 500; }
+  .deliver small { color: var(--muted); }
   .search {
-    flex: 1; position: relative; display: flex; align-items: center;
-    background: var(--chip); border-radius: 999px; padding: 0 16px; height: 46px;
+    flex: 1; position: relative; display: flex; align-items: center; gap: 10px;
+    background: var(--chip); border-radius: 999px; padding: 0 16px; height: 44px; color: var(--muted); font-size: 17px;
   }
-  .search input {
-    flex: 1; border: 0; background: transparent; font-size: 16px; outline: none; padding-left: 10px; color: var(--ink);
-  }
-  .search:focus-within { box-shadow: 0 0 0 2px var(--ink) inset; background: #fff; }
+  .search input { flex: 1; border: 0; background: transparent; font: inherit; font-size: 15px; outline: none; color: var(--ink); }
+  .search:focus-within { box-shadow: 0 0 0 1.5px var(--ink) inset; background: #fff; }
   .suggest {
-    position: absolute; top: 54px; left: 0; right: 0; background: #fff; border-radius: 14px;
-    box-shadow: var(--shadow); border: 1px solid var(--line); padding: 8px; display: none; max-height: 360px; overflow: auto;
+    position: absolute; top: 52px; left: 0; right: 0; background: #fff; border-radius: 12px; font-size: 15px;
+    box-shadow: var(--shadow); border: 1px solid var(--line); padding: 8px; display: none; max-height: 380px; overflow: auto; color: var(--ink);
   }
   .suggest.show { display: block; }
-  .suggest .label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); padding: 8px 10px 4px; }
-  .suggest button {
-    display: flex; gap: 12px; align-items: center; width: 100%; text-align: left;
-    padding: 10px; border-radius: 10px;
-  }
+  .suggest .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 10px 4px; font-weight: 600; }
+  .suggest button { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 9px 10px; border-radius: 10px; }
   .suggest button:hover, .suggest button.active { background: var(--chip); }
-  .suggest .s-emoji { font-size: 22px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--chip); border-radius: 10px; }
-  .suggest .s-sub { font-size: 13px; color: var(--muted); }
+  .s-icon { font-size: 18px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--chip); border-radius: 10px; flex: none; }
+  .s-sub { font-size: 13px; color: var(--muted); }
   .bag-btn {
-    position: relative; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px;
-    font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+    background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 999px;
+    font-weight: 500; font-size: 14px; white-space: nowrap; display: flex; align-items: center; gap: 8px;
   }
-  .bag-count {
-    background: var(--accent); color: #fff; font-size: 12px; min-width: 20px; height: 20px; border-radius: 999px;
-    display: grid; place-items: center; padding: 0 6px;
-  }
+  .bag-btn svg.i { font-size: 17px; }
+  .bag-count { background: var(--accent); color: #fff; font-size: 12px; min-width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; padding: 0 6px; }
 
-  /* ---------- Hero / promo ---------- */
+  /* ---------- Hero ---------- */
   .hero {
-    margin: 24px 0; border-radius: 24px; overflow: hidden; position: relative;
-    background: linear-gradient(120deg, #0b3d2e 0%, #06c167 100%); color: #fff;
+    margin: 24px 0; border-radius: 22px; overflow: hidden; position: relative; color: #fff;
+    background:
+      radial-gradient(600px 300px at 85% 30%, rgba(6,193,103,.35), transparent 60%),
+      radial-gradient(400px 260px at 10% 110%, rgba(6,193,103,.18), transparent 60%),
+      #0e0f0f;
     display: grid; grid-template-columns: 1.3fr 1fr; min-height: 260px;
   }
   .hero-text { padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  .hero-text .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
-  .hero-text h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -1px; }
-  .hero-text p { opacity: .92; max-width: 46ch; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #5fe3a1; }
+  .hero-text h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; font-weight: 600; letter-spacing: -.035em; }
+  .hero-text p { color: rgba(255,255,255,.72); max-width: 48ch; font-size: 16px; }
   .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
   .btn {
-    background: #fff; color: var(--ink); padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    background: #fff; color: var(--ink); padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
     text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
   }
-  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; }
+  .btn.ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+  .btn.ghost:hover { background: rgba(255,255,255,.14); }
   .hero-art { position: relative; display: grid; place-items: center; }
   .avatar {
-    width: 190px; height: 190px; border-radius: 50%; background: #fff; display: grid; place-items: center;
-    font-size: 90px; box-shadow: 0 20px 50px rgba(0,0,0,.25); overflow: hidden; border: 6px solid rgba(255,255,255,.5);
+    width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+    background: linear-gradient(145deg, #1d2120, #121413); border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 0 0 10px rgba(255,255,255,.04), 0 30px 60px rgba(0,0,0,.4);
+    font-size: 52px; font-weight: 600; letter-spacing: -.04em; color: #fff;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .float { position: absolute; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: var(--shadow); }
+  .float {
+    position: absolute; background: rgba(255,255,255,.95); color: var(--ink); border-radius: 999px; padding: 7px 12px;
+    font-size: 12px; font-weight: 600; box-shadow: var(--shadow); display: flex; align-items: center; gap: 6px;
+  }
+  .float svg.i { font-size: 14px; color: #038a48; }
   .float.f1 { top: 34px; right: 30px; }
   .float.f2 { bottom: 36px; left: 20px; }
 
-  /* ---------- Category chips ---------- */
-  .cats { display: flex; gap: 22px; overflow-x: auto; padding: 8px 2px 18px; scrollbar-width: none; }
+  /* ---------- Categories ---------- */
+  .cats { display: flex; gap: 20px; overflow-x: auto; padding: 8px 2px 18px; scrollbar-width: none; }
   .cats::-webkit-scrollbar { display: none; }
-  .cat { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 76px; font-size: 13px; font-weight: 600; }
+  .cat { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 76px; font-size: 12.5px; font-weight: 500; color: #404040; }
   .cat .bubble {
-    width: 66px; height: 66px; border-radius: 50%; background: var(--chip); display: grid; place-items: center; font-size: 30px;
-    transition: transform .15s, background .15s, box-shadow .15s;
+    width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 22px; color: var(--ink); transition: transform .15s, background .15s;
   }
-  .cat:hover .bubble { transform: translateY(-3px); }
-  .cat.active .bubble { background: #e6f9ef; box-shadow: 0 0 0 2px var(--accent) inset; }
-  .cat.active { color: #038a48; }
+  .cat:hover .bubble { transform: translateY(-3px); border-color: #ddd; }
+  .cat.active .bubble { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cat.active { color: var(--ink); font-weight: 600; }
 
-  /* ---------- Filter pills ---------- */
-  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-  .pill { background: var(--chip); padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-  .pill.active { background: var(--ink); color: #fff; }
-
-  /* ---------- Sections & cards ---------- */
+  /* ---------- Rows & cards ---------- */
   section.row { margin: 28px 0 8px; }
   .row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-  .row-head h2 { font-size: 24px; letter-spacing: -.4px; }
-  .row-head p { color: var(--muted); font-size: 14px; }
+  .row-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+  .row-head p { color: var(--muted); font-size: 13px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
   .card { text-align: left; display: flex; flex-direction: column; gap: 10px; border-radius: var(--radius); transition: transform .15s; }
   .card:hover { transform: translateY(-3px); }
-  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .thumb {
-    height: 150px; border-radius: var(--radius); display: grid; place-items: center; font-size: 64px; position: relative; overflow: hidden;
+    height: 150px; border-radius: var(--radius); display: grid; place-items: center; position: relative; overflow: hidden;
+    font-size: 46px; border: 1px solid rgba(0,0,0,.04);
   }
+  .thumb svg.i { stroke-width: 1.4; }
   .thumb .badge {
-    position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+    position: absolute; top: 10px; left: 10px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 600;
     padding: 4px 10px; border-radius: 999px;
   }
-  .thumb .heart {
-    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.9);
-    display: grid; place-items: center; font-size: 16px;
+  .thumb .save {
+    position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.92);
+    display: grid; place-items: center; font-size: 15px; color: var(--ink);
   }
+  .thumb .save svg.i { stroke-width: 2; }
+  .thumb .save.on { background: var(--accent); color: #fff; }
   .card-title { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
-  .card-title h3 { font-size: 16px; line-height: 1.25; }
-  .rating { background: var(--chip); border-radius: 999px; font-size: 12px; font-weight: 700; padding: 4px 9px; white-space: nowrap; }
-  .meta { color: var(--muted); font-size: 14px; margin-top: -6px; }
-  .meta b { color: var(--ink); font-weight: 600; }
+  .card-title h3 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+  .rating { background: var(--chip); border-radius: 999px; font-size: 11.5px; font-weight: 500; padding: 4px 9px; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
+  .rating svg.i { fill: currentColor; stroke: none; font-size: 11px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: -6px; }
+  .meta b { color: var(--ink); font-weight: 500; }
   .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
-  .empty div { font-size: 56px; margin-bottom: 8px; }
-
-  /* Featured horizontal scroller */
+  .empty .big { font-size: 40px; margin-bottom: 10px; color: #bdbdbd; }
   .scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: 22px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
   .scroller .card { scroll-snap-align: start; }
   .scroller .thumb { height: 170px; }
 
-  /* ---------- Modal (store page) ---------- */
-  .overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; display: none;
-    align-items: flex-end; justify-content: center; padding: 0;
-  }
+  /* ---------- Modal ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 50; display: none; align-items: flex-end; justify-content: center; }
   .overlay.show { display: flex; }
   @media (min-width: 720px) { .overlay { align-items: center; padding: 30px; } }
-  .sheet {
-    background: #fff; width: 100%; max-width: 680px; max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0;
-    animation: up .25s ease-out;
-  }
+  .sheet { background: #fff; width: 100%; max-width: 680px; max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0; animation: up .25s ease-out; }
   @media (min-width: 720px) { .sheet { border-radius: 22px; } }
   @keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .sheet-hero { height: 190px; display: grid; place-items: center; font-size: 96px; position: relative; }
+  .sheet-hero { height: 180px; display: grid; place-items: center; font-size: 64px; position: relative; }
+  .sheet-hero > svg.i { stroke-width: 1.3; }
   .close {
-    position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fff;
-    font-size: 20px; box-shadow: var(--shadow); display: grid; place-items: center;
+    position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--ink);
+    font-size: 18px; box-shadow: var(--shadow); display: grid; place-items: center;
   }
   .sheet-body { padding: 22px 26px 28px; }
-  .sheet-body h2 { font-size: 28px; letter-spacing: -.5px; line-height: 1.15; }
+  .sheet-body h2 { font-size: 26px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; }
   .sheet-sub { color: var(--muted); margin-top: 4px; }
   .info-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
-  .info-pills span { background: var(--chip); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-  .sheet-body .desc { margin-bottom: 18px; }
-  .menu-h { font-size: 18px; margin: 18px 0 8px; }
-  .menu-item { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); align-items: flex-start; }
-  .menu-item .mi-emoji { font-size: 24px; width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: var(--chip); border-radius: 12px; }
-  .menu-item p { font-size: 15px; }
+  .info-pills span { background: var(--chip); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+  .desc { margin-bottom: 18px; }
+  .menu-h { font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 8px; }
+  .menu-item { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .menu-item .num { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; width: 20px; flex: none; }
+  .menu-item p { font-size: 14.5px; color: #262626; }
+  .menu-item a { color: #038a48; font-weight: 600; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
   .tags span { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
   .add-btn {
-    margin-top: 20px; width: 100%; background: var(--ink); color: #fff; padding: 16px; border-radius: 14px; font-weight: 700; font-size: 16px;
+    margin-top: 20px; width: 100%; background: var(--ink); color: #fff; padding: 15px 16px; border-radius: 12px; font-weight: 600; font-size: 15px;
     display: flex; justify-content: space-between; align-items: center;
   }
+  .add-btn span { display: inline-flex; align-items: center; gap: 8px; }
   .add-btn.added { background: var(--accent); }
-  .ext-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #038a48; }
+  .ext-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-weight: 600; color: #038a48; text-decoration: none; }
 
-  /* ---------- Bag drawer ---------- */
+  /* ---------- Drawer ---------- */
   .drawer {
     position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; z-index: 60;
-    box-shadow: -10px 0 40px rgba(0,0,0,.15); transform: translateX(100%); transition: transform .25s ease;
-    display: flex; flex-direction: column;
+    box-shadow: -10px 0 40px rgba(0,0,0,.15); transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column;
   }
   .drawer.show { transform: none; }
   .drawer-head { padding: 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-  .drawer-head h3 { font-size: 22px; }
+  .drawer-head h3 { font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+  .drawer-head .close { position: static; box-shadow: none; background: var(--chip); }
   .drawer-list { flex: 1; overflow: auto; padding: 8px 22px; }
   .bag-item { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .bag-item .e { font-size: 26px; }
-  .bag-item .t { flex: 1; font-weight: 600; font-size: 15px; }
-  .bag-item .t small { display: block; color: var(--muted); font-weight: 500; }
+  .bag-item .e { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; flex: none; }
+  .bag-item .t { flex: 1; font-weight: 600; font-size: 14.5px; }
+  .bag-item .t small { display: block; color: var(--muted); font-weight: 400; }
   .bag-item button { color: var(--muted); font-size: 13px; text-decoration: underline; }
   .drawer-foot { padding: 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
-  .drawer-foot .total { display: flex; justify-content: space-between; font-weight: 700; }
-  .checkout { background: var(--accent); color: #fff; text-align: center; padding: 16px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+  .total { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+  .checkout { background: var(--accent); color: #fff; text-align: center; padding: 15px; border-radius: 12px; font-weight: 600; text-decoration: none; }
   .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 55; display: none; }
   .scrim.show { display: block; }
 
-  /* ---------- Toast ---------- */
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px); background: var(--ink); color: #fff;
-    padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; z-index: 70; transition: transform .25s;
+    padding: 12px 18px; border-radius: 999px; font-weight: 500; font-size: 14px; z-index: 70; transition: transform .25s;
+    display: flex; align-items: center; gap: 8px;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
   footer { margin: 60px 0 0; padding: 30px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  footer a:hover { color: var(--ink); }
 
-  /* ---------- Responsive ---------- */
   @media (max-width: 860px) {
     .deliver { display: none; }
     .hero { grid-template-columns: 1fr; }
@@ -235,80 +234,29 @@
     .scroller { grid-auto-columns: 85%; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
-  /* ================= Sleek theme ================= */
-  body {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 15px; letter-spacing: -.01em; color: #0f0f0f;
-  }
-  :root { --line: #efefef; --chip: #f5f5f4; --muted: #737373; --radius: 14px; }
-  header.top { background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(14px); }
-  .logo { font-weight: 700; font-size: 20px; letter-spacing: -.04em; }
-  .deliver, .pill, .rating, .info-pills span { font-weight: 500; }
-  .search { height: 44px; border: 1px solid transparent; }
-  .search input { font-size: 15px; font-family: inherit; }
-  .bag-btn { font-weight: 500; padding: 11px 16px; }
-
-  .hero {
-    background:
-      radial-gradient(600px 300px at 85% 30%, rgba(6,193,103,.35), transparent 60%),
-      radial-gradient(400px 260px at 10% 110%, rgba(6,193,103,.18), transparent 60%),
-      #0e0f0f;
-    border-radius: 22px;
-  }
-  .hero-text .eyebrow { font-weight: 600; font-size: 12px; letter-spacing: .14em; color: #5fe3a1; opacity: 1; }
-  .hero-text h1 { font-weight: 600; letter-spacing: -.035em; }
-  .hero-text p { color: rgba(255,255,255,.72); opacity: 1; font-size: 16px; }
-  .btn { font-weight: 600; font-size: 14px; padding: 11px 18px; }
-  .btn.ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
-  .avatar { width: 170px; height: 170px; font-size: 80px; border: 1px solid rgba(255,255,255,.2); background: #1a1c1b; box-shadow: 0 0 0 10px rgba(255,255,255,.04), 0 30px 60px rgba(0,0,0,.4); }
-  .float { font-weight: 600; font-size: 12px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; }
-
-  .cat { font-weight: 500; font-size: 12.5px; color: #404040; gap: 10px; }
-  .cat .bubble { width: 58px; height: 58px; font-size: 26px; background: #fff; border: 1px solid var(--line); }
-  .cat.active .bubble { background: #0f0f0f; box-shadow: none; border-color: #0f0f0f; }
-  .cat.active { color: #0f0f0f; font-weight: 600; }
-
-  .row-head h2 { font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
-  .row-head p { font-size: 13px; }
-  .thumb { font-size: 52px; border: 1px solid rgba(0,0,0,.04); }
-  .thumb .badge { font-weight: 600; font-size: 11px; background: #0f0f0f; letter-spacing: .01em; }
-  .thumb .heart { width: 30px; height: 30px; font-size: 14px; }
-  .card-title h3 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
-  .rating { font-size: 11.5px; }
-  .meta { font-size: 13px; }
-  .meta b { font-weight: 500; }
-
-  .sheet-body h2 { font-weight: 600; letter-spacing: -.035em; font-size: 26px; }
-  .menu-h { font-weight: 600; font-size: 16px; letter-spacing: -.02em; }
-  .menu-item p { font-size: 14.5px; color: #262626; }
-  .add-btn, .checkout { font-weight: 600; font-size: 15px; border-radius: 12px; }
-  .drawer-head h3 { font-weight: 600; letter-spacing: -.03em; }
-  .toast { font-weight: 500; }
-  .suggest { border-radius: 12px; }
 </style>
 </head>
 <body>
 
 <!--
   =====================================================================
-   ✏️  HOW TO EDIT THIS SITE
-   All of your info lives in the "PROFILE" and "MENU" sections inside the
-   <script> tag near the bottom of this file. Change the text there and
-   the whole site updates. You don't need to touch the HTML or CSS.
+   HOW TO EDIT THIS SITE
+   All of the content lives in PROFILE, CATEGORIES and MENU inside the
+   <script> tag near the bottom. Change the text there and the whole
+   site updates. Icon names come from the ICONS list in the script.
   =====================================================================
 -->
 
 <header class="top">
   <div class="wrap top-row">
     <div class="logo" id="logo">Rhea<span>Eats</span></div>
-    <div class="deliver" id="deliver">📍 <span id="schoolName">UIUC</span> <small>· Now</small></div>
+    <div class="deliver" id="deliver"></div>
     <div class="search" id="searchBox">
-      <span aria-hidden="true">🔍</span>
+      <span id="searchIcon" aria-hidden="true"></span>
       <input id="q" type="search" placeholder="What are you craving?" autocomplete="off" aria-label="Search my experience" />
       <div class="suggest" id="suggest" role="listbox"></div>
     </div>
-    <button class="bag-btn" id="bagBtn" aria-label="Open your order">🛍️ <span class="bag-label">Order</span> <span class="bag-count" id="bagCount">0</span></button>
+    <button class="bag-btn" id="bagBtn" aria-label="Open your order"><span id="bagIcon"></span><span class="bag-label">Order</span><span class="bag-count" id="bagCount">0</span></button>
   </div>
 </header>
 
@@ -316,24 +264,21 @@
   <div class="hero">
     <div class="hero-text">
       <div class="eyebrow" id="heroEyebrow">Now delivering</div>
-      <h1 id="heroTitle">Hi, I'm Rhea Seeralan 👋</h1>
-      <p id="heroBlurb">Student, builder, and problem solver. Browse the menu to see my experience, projects, and skills.</p>
-      <div class="hero-ctas">
-        <button class="btn" id="browseBtn">Browse the menu ↓</button>
-        <a class="btn ghost" id="resumeLink" href="#" target="_blank" rel="noopener">📄 Resume</a>
-      </div>
+      <h1 id="heroTitle">Hi, I'm Rhea Seeralan</h1>
+      <p id="heroBlurb"></p>
+      <div class="hero-ctas" id="heroCtas"></div>
     </div>
     <div class="hero-art">
-      <div class="avatar" id="avatar">🧑‍🎓</div>
-      <div class="float f1" id="float1">⭐ 4.9 · Hire-ready</div>
-      <div class="float f2" id="float2">🎓 Class of 2029</div>
+      <div class="avatar" id="avatar"></div>
+      <div class="float f1" id="float1"></div>
+      <div class="float f2" id="float2"></div>
     </div>
   </div>
 
   <nav class="cats" id="cats" aria-label="Categories"></nav>
 
   <section class="row" id="featuredRow">
-    <div class="row-head"><h2>⭐ Featured picks</h2><p>Most popular right now</p></div>
+    <div class="row-head"><h2>Featured picks</h2><p>Most popular right now</p></div>
     <div class="scroller" id="featured"></div>
   </section>
 
@@ -345,23 +290,21 @@
 
 <footer>
   <div class="wrap">
-    <span id="footName">© Your Name</span>
+    <span id="footName"></span>
     <span id="footLinks"></span>
   </div>
 </footer>
 
-<!-- Store page modal -->
 <div class="overlay" id="overlay" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="sheet"></div>
 </div>
 
-<!-- Order drawer -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Your order">
-  <div class="drawer-head"><h3>Your order 🛍️</h3><button class="close" style="position:static" id="drawerClose" aria-label="Close">✕</button></div>
+  <div class="drawer-head"><h3>Your order</h3><button class="close" id="drawerClose" aria-label="Close"></button></div>
   <div class="drawer-list" id="bagList"></div>
   <div class="drawer-foot">
-    <div class="total"><span>Delivery fee</span><span>$0.00 — I'm free to chat!</span></div>
+    <div class="total"><span>Delivery fee</span><span>$0.00, I'm free to chat</span></div>
     <a class="checkout" id="checkout" href="#">Check out → Contact me</a>
   </div>
 </aside>
@@ -370,44 +313,45 @@
 
 <script>
 /* =====================================================================
-   PROFILE — your basic info. Edit these!
+   PROFILE
    ===================================================================== */
 const PROFILE = {
   name: "Rhea Seeralan",
-  brand: "RheaEats",                 // shows top-left
+  initials: "RS",                    // shown in the circle; or set photo below
+  photo: "",                         // e.g. "me.jpg" (put the file in this folder)
+  brand: "RheaEats",
   school: "UIUC",
   tagline: "Computer Science student at the University of Illinois Urbana-Champaign building AI systems, wearables and full-stack web apps. Browse the menu to see what I've been cooking.",
   gradYear: "Class of 2029",
-  avatar: "👩‍💻",                   // an emoji, or a photo path like "me.jpg"
   email: "rheaseeralan@gmail.com",
-  linkedin: "",                      // paste your LinkedIn URL here, e.g. "https://www.linkedin.com/in/yourname"
+  linkedin: "https://www.linkedin.com/in/rhea-seeralan/",
   github: "",                        // leave "" to hide
   resumeUrl: "resume.pdf",
 };
 
 /* =====================================================================
-   CATEGORIES — the round icons under the banner
+   CATEGORIES: id, label, icon, and the card colors (bg + ink)
    ===================================================================== */
 const CATEGORIES = [
-  { id: "all",        label: "All",          emoji: "🍽️" },
-  { id: "education",  label: "Education",    emoji: "🎓" },
-  { id: "research",   label: "Research",     emoji: "🔬" },
-  { id: "projects",   label: "Projects",     emoji: "🛠️" },
-  { id: "involvement",label: "Involvement",  emoji: "🌟" },
-  { id: "awards",     label: "Awards",       emoji: "🏆" },
-  { id: "skills",     label: "Skills",       emoji: "🧠" },
-  { id: "contact",    label: "Contact",      emoji: "📬" },
+  { id: "all",         label: "All",         icon: "grid" },
+  { id: "education",   label: "Education",   icon: "cap",    bg: "#fbefe6", ink: "#a4471b" },
+  { id: "research",    label: "Research",    icon: "flask",  bg: "#eaf0fd", ink: "#2b55c7" },
+  { id: "projects",    label: "Projects",    icon: "code",   bg: "#f0ebfd", ink: "#6338c7" },
+  { id: "involvement", label: "Involvement", icon: "users",  bg: "#e4f5f2", ink: "#0d7366" },
+  { id: "awards",      label: "Awards",      icon: "award",  bg: "#fbf4e1", ink: "#946006" },
+  { id: "skills",      label: "Skills",      icon: "cpu",    bg: "#f0f1f3", ink: "#374151" },
+  { id: "contact",     label: "Contact",     icon: "mail",   bg: "#e6f7ee", ink: "#067a43" },
 ];
 
 /* =====================================================================
-   MENU — each item is a "restaurant" card.
-     title, where, when, category, emoji, color, badge, featured,
+   MENU: each item is a "restaurant" card.
+     title, where, when, category, icon, badge, featured,
      summary, menu (bullet points), tags (searchable), link (optional)
    ===================================================================== */
 const MENU = [
   {
     title: "University of Illinois Urbana-Champaign", where: "B.S. Computer Science", when: "Expected May 2029",
-    category: "education", emoji: "🎓", color: "#fde8dc", badge: "4.0 GPA", featured: true,
+    category: "education", icon: "cap", badge: "4.0 GPA", featured: true,
     summary: "Studying Computer Science at UIUC in Urbana, IL.",
     menu: [
       "GPA: 4.0 / 4.0",
@@ -418,7 +362,7 @@ const MENU = [
   },
   {
     title: "Human Computer Integration Lab", where: "University of Chicago · Research Assistant", when: "May – Aug 2025",
-    category: "research", emoji: "⚡", color: "#e8f0fe", badge: "Best Paper", featured: true,
+    category: "research", icon: "zap", badge: "Best Paper", featured: true,
     summary: "Built AI that turns spoken commands into real-time muscle stimulation for a wearable system.",
     menu: [
       "Developed a locally-run AI system translating audio commands into real-time electrical stimulation signals for a Generative Electrical Muscle Stimulation (EMS) wearable system",
@@ -429,7 +373,7 @@ const MENU = [
   },
   {
     title: "Nutrition Outreach AI", where: "Northeastern Illinois University · Research Assistant", when: "Sep 2024 – Mar 2025",
-    category: "research", emoji: "🥕", color: "#e6f9ef", badge: "+40% engagement",
+    category: "research", icon: "leaf", badge: "+40% engagement",
     summary: "Used sentiment analysis to help AI-driven outreach reach nutrition-insecure communities.",
     menu: [
       "Built sentiment analysis models to optimize AI-driven outreach for nutrition-insecure communities",
@@ -439,7 +383,7 @@ const MENU = [
   },
   {
     title: "Health Literacy Chatbot", where: "Loyola University Chicago · Research Assistant", when: "May – Aug 2024",
-    category: "research", emoji: "💬", color: "#fce4ec",
+    category: "research", icon: "chat",
     summary: "An AI chatbot that teaches breast cancer basics in plain, easy-to-read language.",
     menu: [
       "Developed an AI-powered breast cancer education chatbot to improve health literacy for low-literacy users",
@@ -448,7 +392,7 @@ const MENU = [
   },
   {
     title: "SODA Platform", where: "Student Organ Donation Advocates · Full-Stack App", when: "React · Node.js · Express",
-    category: "projects", emoji: "🫀", color: "#ffe9e9", featured: true,
+    category: "projects", icon: "heart", featured: true,
     summary: "A full-stack web platform that runs organ donation advocacy work across student clubs.",
     menu: [
       "Built and deployed a full-stack web platform to manage organ donation advocacy operations, including member authentication, event coordination, and internal communication workflows",
@@ -459,7 +403,7 @@ const MENU = [
   },
   {
     title: "ACM Infra · Funding Requests", where: "ACM @ UIUC · Infrastructure Committee", when: "Now cooking",
-    category: "involvement", emoji: "🏗️", color: "#e0f7fa", badge: "In progress", featured: true,
+    category: "involvement", icon: "server", badge: "In progress", featured: true,
     summary: "Building the funding requests page for the ACM websites as part of the Infra team.",
     menu: [
       "Member of ACM Infra, the team that builds and maintains ACM @ UIUC's web infrastructure",
@@ -468,50 +412,50 @@ const MENU = [
     tags: ["ACM", "Infra", "Web", "Full-stack", "Open source", "UIUC"],
   },
   {
-    title: "This Website!", where: "Personal Project", when: "2026",
-    category: "projects", emoji: "🍔", color: "#fff8d6",
+    title: "This Website", where: "Personal Project", when: "2026",
+    category: "projects", icon: "layout",
     summary: "My personal site, designed like a food-delivery app. You're using it right now.",
     menu: ["Built with HTML, CSS and JavaScript", "Live \"What are you craving?\" search with suggestions", "Category filters and an \"order\" bag that turns into an email"],
     tags: ["HTML/CSS", "JavaScript", "Web design"],
   },
   {
     title: "ACM CHI Best Paper Award", where: "Conference on Human Factors in Computing Systems", when: "2025",
-    category: "awards", emoji: "🏆", color: "#fff3e0", badge: "Award",
+    category: "awards", icon: "award", badge: "Award",
     summary: "Best Paper Award for co-authored research from the University of Chicago Human Computer Integration Lab.",
     menu: ["Recognized at ACM CHI, one of the top conferences in human-computer interaction", "Based on generative EMS wearable research"],
     tags: ["Award", "CHI", "HCI", "Research"],
   },
   {
     title: "Provisional Patent", where: "Weeping Wick Vent and Access Port", when: "Filed Oct 29, 2025",
-    category: "awards", emoji: "📜", color: "#ede7f6", badge: "Co-inventor",
+    category: "awards", icon: "bulb", badge: "Co-inventor",
     summary: "Co-inventor on a provisional U.S. patent application.",
     menu: ["U.S. Application No. 63/907,743, filed October 29, 2025", "Role: Co-inventor"],
     tags: ["Patent", "Invention"],
   },
   {
     title: "Languages", where: "What I code in", when: "5 on the menu",
-    category: "skills", emoji: "💻", color: "#e3f2fd",
+    category: "skills", icon: "terminal",
     summary: "Programming languages I work with.",
     menu: ["Python", "Java", "C++", "C#", "JavaScript"],
     tags: ["Python", "Java", "C++", "C#", "JavaScript"],
   },
   {
     title: "Frameworks & Tools", where: "Web + cloud", when: "Full-stack",
-    category: "skills", emoji: "🧰", color: "#e8f5e9",
+    category: "skills", icon: "layers",
     summary: "What I build web apps with.",
     menu: ["React · Node.js · Express", "AWS · Git", "HTML/CSS"],
     tags: ["React", "Node.js", "Express", "AWS", "Git", "HTML/CSS"],
   },
   {
     title: "ML / AI", where: "Data + language", when: "Research-tested",
-    category: "skills", emoji: "🤖", color: "#f3e8ff",
+    category: "skills", icon: "sparkle",
     summary: "Machine learning and NLP tools I've used in research.",
     menu: ["Natural Language Processing (NLP)", "pandas · scikit-learn", "BeautifulSoup (web scraping)"],
     tags: ["NLP", "pandas", "scikit-learn", "BeautifulSoup", "Machine learning", "AI"],
   },
   {
     title: "Systems", where: "Building blocks", when: "Under the hood",
-    category: "skills", emoji: "⚙️", color: "#eceff1",
+    category: "skills", icon: "sliders",
     summary: "Systems and engineering experience.",
     menu: ["API design", "Full-stack development", "Unreal Engine (C++)"],
     tags: ["API design", "Full-stack", "Unreal Engine", "C++", "Game dev"],
@@ -519,77 +463,128 @@ const MENU = [
 ];
 
 /* =====================================================================
+   ICONS: simple line icons (24×24). Add more here if you need them.
+   ===================================================================== */
+const ICONS = {
+  search:   '<circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/>',
+  pin:      '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  bag:      '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  file:     '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+  grid:     '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+  cap:      '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+  flask:    '<path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3"/><path d="M7 15h10"/>',
+  code:     '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+  users:    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  award:    '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+  cpu:      '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  mail:     '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  zap:      '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  leaf:     '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  chat:     '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  heart:    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  server:   '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+  layout:   '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  bulb:     '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+  terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
+  layers:   '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+  sparkle:  '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/>',
+  sliders:  '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  star:     '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  clock:    '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  check:    '<path d="M20 6 9 17l-5-5"/>',
+  plus:     '<path d="M12 5v14M5 12h14"/>',
+  x:        '<path d="M18 6 6 18M6 6l12 12"/>',
+  down:     '<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  out:      '<path d="M7 17 17 7M7 7h10v10"/>',
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  tag:      '<path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41z"/><circle cx="7" cy="7" r="1.5"/>',
+};
+const icon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.grid}</svg>`;
+
+/* =====================================================================
    (You usually don't need to edit below this line)
    ===================================================================== */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const catOf = (id) => CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
+const tone = (m) => catOf(m.category);
+const scrollToMenu = () => document.getElementById("menu").scrollIntoView({ block: "start" });
 
-// Contact card is generated from PROFILE so it's always in sync
+// Contact card is generated from PROFILE so it stays in sync
+const short = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 MENU.push({
   title: "Get in touch", where: "Order a coffee chat", when: "Replies in ~24 hrs",
-  category: "contact", emoji: "📬", color: "#e6f9ef", badge: "Open now",
-  summary: "The fastest way to reach me.",
+  category: "contact", icon: "mail", badge: "Open now",
+  summary: "The fastest ways to reach me.",
   menu: [
     `Email: <a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`,
-    PROFILE.linkedin && `LinkedIn: <a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">${esc(PROFILE.linkedin.replace(/^https?:\/\//, ""))}</a>`,
-    PROFILE.github && `GitHub: <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${esc(PROFILE.github.replace(/^https?:\/\//, ""))}</a>`,
+    PROFILE.linkedin && `LinkedIn: <a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">${esc(short(PROFILE.linkedin))}</a>`,
+    PROFILE.github && `GitHub: <a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${esc(short(PROFILE.github))}</a>`,
   ].filter(Boolean),
   html: true,
+  link: PROFILE.linkedin,
+  linkLabel: "Open LinkedIn",
   tags: ["Email", "LinkedIn", "Contact", "Hire"],
 });
 MENU.forEach((m, i) => (m.id = i));
 
 const state = { cat: "all", query: "", bag: [] };
 
-/* ---------- Profile ---------- */
+/* ---------- Static chrome ---------- */
 function applyProfile() {
   document.title = `${PROFILE.name} · ${PROFILE.brand}`;
   const brand = PROFILE.brand.match(/^(.*?)(Eats)$/i);
   $("#logo").innerHTML = brand ? `${esc(brand[1])}<span>${esc(brand[2])}</span>` : esc(PROFILE.brand);
-  $("#schoolName").textContent = PROFILE.school;
+  $("#deliver").innerHTML = `${icon("pin")} ${esc(PROFILE.school)} <small>· Now</small>`;
+  $("#searchIcon").innerHTML = icon("search");
+  $("#bagIcon").innerHTML = icon("bag");
+  $("#drawerClose").innerHTML = icon("x");
   $("#heroEyebrow").textContent = `Now delivering from ${PROFILE.school}`;
-  $("#heroTitle").textContent = `Hi, I'm ${PROFILE.name} 👋`;
+  $("#heroTitle").textContent = `Hi, I'm ${PROFILE.name}`;
   $("#heroBlurb").textContent = PROFILE.tagline;
-  $("#float2").textContent = `🎓 ${PROFILE.gradYear}`;
-  const isImg = /\.(png|jpe?g|webp|gif|svg)$/i.test(PROFILE.avatar);
-  $("#avatar").innerHTML = isImg ? `<img src="${esc(PROFILE.avatar)}" alt="${esc(PROFILE.name)}">` : esc(PROFILE.avatar);
-  if (PROFILE.resumeUrl) $("#resumeLink").href = PROFILE.resumeUrl; else $("#resumeLink").style.display = "none";
+  $("#heroCtas").innerHTML = [
+    `<button class="btn" id="browseBtn">Browse the menu ${icon("down")}</button>`,
+    PROFILE.resumeUrl && `<a class="btn ghost" href="${esc(PROFILE.resumeUrl)}" target="_blank" rel="noopener">${icon("file")} Resume</a>`,
+    PROFILE.linkedin && `<a class="btn ghost" href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">${icon("linkedin")} LinkedIn</a>`,
+  ].filter(Boolean).join("");
+  $("#browseBtn").addEventListener("click", scrollToMenu);
+  $("#avatar").innerHTML = PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : esc(PROFILE.initials);
+  $("#float1").innerHTML = `${icon("star")} 4.0 GPA`;
+  $("#float2").innerHTML = `${icon("cap")} ${esc(PROFILE.gradYear)}`;
   $("#footName").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
   $("#footLinks").innerHTML = [
-    `<a href="mailto:${esc(PROFILE.email)}">Email</a>`,
-    PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+    `<a href="mailto:${esc(PROFILE.email)}">${icon("mail")} Email</a>`,
+    PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">${icon("linkedin")} LinkedIn</a>`,
     PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub</a>`,
-  ].filter(Boolean).join(" · ");
+    PROFILE.resumeUrl && `<a href="${esc(PROFILE.resumeUrl)}" target="_blank" rel="noopener">${icon("file")} Resume</a>`,
+  ].filter(Boolean).join(" &nbsp;·&nbsp; ");
 }
 
 /* ---------- Categories ---------- */
 function renderCats() {
   $("#cats").innerHTML = CATEGORIES.map((c) => `
     <button class="cat ${state.cat === c.id ? "active" : ""}" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">
-      <span class="bubble">${c.emoji}</span>${esc(c.label)}
+      <span class="bubble">${icon(c.icon)}</span>${esc(c.label)}
     </button>`).join("");
 }
 $("#cats").addEventListener("click", (e) => {
   const b = e.target.closest("[data-cat]"); if (!b) return;
   state.cat = b.dataset.cat; state.query = ""; $("#q").value = "";
-  renderCats(); renderGrid();
-  document.getElementById("menu").scrollIntoView({ block: "start" });
+  renderCats(); renderGrid(); scrollToMenu();
 });
 
 /* ---------- Cards ---------- */
-function rating(m) { // playful fake "rating" derived from the item
-  return (4.7 + ((m.title.length + m.menu.length) % 4) / 10).toFixed(1);
-}
+function rating(m) { return (4.7 + ((m.title.length + m.menu.length) % 4) / 10).toFixed(1); }
 function card(m) {
+  const t = tone(m), saved = state.bag.includes(m.id);
   return `
     <button class="card" data-id="${m.id}" aria-label="Open ${esc(m.title)}">
-      <div class="thumb" style="background:${esc(m.color)}">
+      <div class="thumb" style="background:${t.bg};color:${t.ink}">
         ${m.badge ? `<span class="badge">${esc(m.badge)}</span>` : ""}
-        <span class="heart" aria-hidden="true">${state.bag.includes(m.id) ? "💚" : "🤍"}</span>
-        ${m.emoji}
+        <span class="save ${saved ? "on" : ""}" aria-hidden="true">${icon(saved ? "check" : "plus")}</span>
+        ${icon(m.icon)}
       </div>
-      <div class="card-title"><h3>${esc(m.title)}</h3><span class="rating">${rating(m)} ★</span></div>
+      <div class="card-title"><h3>${esc(m.title)}</h3><span class="rating">${rating(m)} ${icon("star")}</span></div>
       <div class="meta"><b>${esc(m.where)}</b> · ${esc(m.when)}</div>
     </button>`;
 }
@@ -599,27 +594,19 @@ function matches(m, q) {
     .join(" ").replace(/<[^>]+>/g, "").toLowerCase();
   return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
 }
-function filtered() {
-  return MENU.filter((m) => (state.cat === "all" || m.category === state.cat) && matches(m, state.query));
-}
+const filtered = () => MENU.filter((m) => (state.cat === "all" || m.category === state.cat) && matches(m, state.query));
 function renderGrid() {
-  const list = filtered();
-  const c = catOf(state.cat);
-  $("#allTitle").textContent = state.query ? `Results for "${state.query}"` : state.cat === "all" ? "All items" : `${c.emoji} ${c.label}`;
+  const list = filtered(), c = catOf(state.cat);
+  $("#allTitle").textContent = state.query ? `Results for "${state.query}"` : state.cat === "all" ? "All items" : c.label;
   $("#countLabel").textContent = `${list.length} ${list.length === 1 ? "spot" : "spots"} open`;
   $("#grid").innerHTML = list.length ? list.map(card).join("") :
-    `<div class="empty" style="grid-column:1/-1"><div>🥡</div>Nothing on the menu matches that craving.<br>Try "Python", "React" or "AI".</div>`;
+    `<div class="empty" style="grid-column:1/-1"><div class="big">${icon("search")}</div>Nothing on the menu matches that craving.<br>Try "Python", "React" or "AI".</div>`;
   $("#featuredRow").style.display = state.cat === "all" && !state.query ? "" : "none";
 }
-function renderFeatured() {
-  $("#featured").innerHTML = MENU.filter((m) => m.featured).map(card).join("");
-}
-document.addEventListener("click", (e) => {
-  const c = e.target.closest(".card[data-id]");
-  if (c) openItem(+c.dataset.id);
-});
+const renderFeatured = () => { $("#featured").innerHTML = MENU.filter((m) => m.featured).map(card).join(""); };
+document.addEventListener("click", (e) => { const c = e.target.closest(".card[data-id]"); if (c) openItem(+c.dataset.id); });
 
-/* ---------- Search + suggestions ---------- */
+/* ---------- Search ---------- */
 const q = $("#q"), sug = $("#suggest");
 let active = -1;
 function renderSuggest() {
@@ -627,18 +614,17 @@ function renderSuggest() {
   let html = "";
   if (!val) {
     html += `<div class="label">Popular cravings</div>` + CATEGORIES.filter((c) => c.id !== "all").map((c) =>
-      `<button data-scat="${c.id}"><span class="s-emoji">${c.emoji}</span><span>${esc(c.label)}</span></button>`).join("");
+      `<button data-scat="${c.id}"><span class="s-icon" style="background:${c.bg};color:${c.ink}">${icon(c.icon)}</span><span>${esc(c.label)}</span></button>`).join("");
   } else {
     const hits = MENU.filter((m) => matches(m, val)).slice(0, 6);
     const tagHits = [...new Set(MENU.flatMap((m) => m.tags || []))].filter((t) => t.toLowerCase().includes(val.toLowerCase())).slice(0, 4);
-    if (hits.length) html += `<div class="label">On the menu</div>` + hits.map((m) =>
-      `<button data-sid="${m.id}"><span class="s-emoji" style="background:${esc(m.color)}">${m.emoji}</span><span><div>${esc(m.title)}</div><div class="s-sub">${esc(m.where)} · ${esc(catOf(m.category).label)}</div></span></button>`).join("");
+    if (hits.length) html += `<div class="label">On the menu</div>` + hits.map((m) => { const t = tone(m); return `
+      <button data-sid="${m.id}"><span class="s-icon" style="background:${t.bg};color:${t.ink}">${icon(m.icon)}</span><span><div>${esc(m.title)}</div><div class="s-sub">${esc(m.where)} · ${esc(t.label)}</div></span></button>`; }).join("");
     if (tagHits.length) html += `<div class="label">Ingredients</div>` + tagHits.map((t) =>
-      `<button data-stag="${esc(t)}"><span class="s-emoji">🏷️</span><span>${esc(t)}</span></button>`).join("");
-    if (!html) html = `<div class="label">No matches — try "Python" or "React"</div>`;
+      `<button data-stag="${esc(t)}"><span class="s-icon">${icon("tag")}</span><span>${esc(t)}</span></button>`).join("");
+    if (!html) html = `<div class="label">No matches. Try "Python" or "React"</div>`;
   }
-  sug.innerHTML = html; active = -1;
-  sug.classList.add("show");
+  sug.innerHTML = html; active = -1; sug.classList.add("show");
 }
 q.addEventListener("focus", renderSuggest);
 q.addEventListener("input", () => { renderSuggest(); state.query = q.value.trim(); if (state.query) state.cat = "all"; renderCats(); renderGrid(); });
@@ -652,44 +638,43 @@ q.addEventListener("keydown", (e) => {
   } else if (e.key === "Enter") {
     e.preventDefault();
     if (active >= 0 && items[active]) items[active].click();
-    else { sug.classList.remove("show"); document.getElementById("menu").scrollIntoView({ block: "start" }); q.blur(); }
+    else { sug.classList.remove("show"); scrollToMenu(); q.blur(); }
   } else if (e.key === "Escape") { sug.classList.remove("show"); q.blur(); }
 });
-sug.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus while clicking
+sug.addEventListener("mousedown", (e) => e.preventDefault());
 sug.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   sug.classList.remove("show"); q.blur();
-  if (b.dataset.scat) { state.cat = b.dataset.scat; state.query = ""; q.value = ""; renderCats(); renderGrid(); document.getElementById("menu").scrollIntoView({ block: "start" }); }
+  if (b.dataset.scat) { state.cat = b.dataset.scat; state.query = ""; q.value = ""; renderCats(); renderGrid(); scrollToMenu(); }
   else if (b.dataset.sid) openItem(+b.dataset.sid);
-  else if (b.dataset.stag) { q.value = b.dataset.stag; state.query = b.dataset.stag; state.cat = "all"; renderCats(); renderGrid(); document.getElementById("menu").scrollIntoView({ block: "start" }); }
+  else if (b.dataset.stag) { q.value = state.query = b.dataset.stag; state.cat = "all"; renderCats(); renderGrid(); scrollToMenu(); }
 });
 document.addEventListener("click", (e) => { if (!e.target.closest("#searchBox")) sug.classList.remove("show"); });
 
-/* ---------- Store page modal ---------- */
+/* ---------- Item page ---------- */
 const overlay = $("#overlay"), sheet = $("#sheet");
 let lastFocus = null;
-const itemEmojis = ["🥗", "🍜", "🌮", "🍣", "🥐", "🍕", "🧋"];
 function openItem(id) {
   const m = MENU[id]; if (!m) return;
-  lastFocus = document.activeElement;
-  const inBag = state.bag.includes(id);
+  if (!overlay.classList.contains("show")) lastFocus = document.activeElement;
+  const t = tone(m), inBag = state.bag.includes(id);
   sheet.innerHTML = `
-    <div class="sheet-hero" style="background:${esc(m.color)}">
-      <button class="close" id="mClose" aria-label="Close">✕</button>${m.emoji}
+    <div class="sheet-hero" style="background:${t.bg};color:${t.ink}">
+      <button class="close" id="mClose" aria-label="Close">${icon("x")}</button>${icon(m.icon)}
     </div>
     <div class="sheet-body">
       <h2 id="mTitle">${esc(m.title)}</h2>
       <div class="sheet-sub">${esc(m.where)}</div>
       <div class="info-pills">
-        <span>⭐ ${rating(m)}</span><span>🕒 ${esc(m.when)}</span><span>${catOf(m.category).emoji} ${esc(catOf(m.category).label)}</span>
+        <span>${icon("star")} ${rating(m)}</span><span>${icon("clock")} ${esc(m.when)}</span><span>${icon(t.icon)} ${esc(t.label)}</span>
       </div>
       <p class="desc">${esc(m.summary)}</p>
       <h3 class="menu-h">On the menu</h3>
-      ${m.menu.map((t, i) => `<div class="menu-item"><span class="mi-emoji">${itemEmojis[i % itemEmojis.length]}</span><p>${m.html ? t : esc(t)}</p></div>`).join("")}
-      ${m.tags?.length ? `<h3 class="menu-h">Ingredients</h3><div class="tags">${m.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
-      ${m.link ? `<a class="ext-link" href="${esc(m.link)}" target="_blank" rel="noopener">View it live ↗</a>` : ""}
+      ${m.menu.map((x, i) => `<div class="menu-item"><span class="num">${String(i + 1).padStart(2, "0")}</span><p>${m.html ? x : esc(x)}</p></div>`).join("")}
+      ${m.tags?.length ? `<h3 class="menu-h">Ingredients</h3><div class="tags">${m.tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      ${m.link ? `<a class="ext-link" href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.linkLabel || "View it live")} ${icon("out")}</a>` : ""}
       <button class="add-btn ${inBag ? "added" : ""}" id="mAdd" data-id="${id}">
-        <span>${inBag ? "✓ Added to your order" : "Add to order"}</span><span>Free</span>
+        <span>${icon(inBag ? "check" : "plus")} ${inBag ? "Added to your order" : "Add to order"}</span><span>Free</span>
       </button>
     </div>`;
   overlay.classList.add("show"); overlay.setAttribute("aria-hidden", "false");
@@ -697,12 +682,13 @@ function openItem(id) {
   $("#mClose").focus();
 }
 function closeItem() {
+  if (!overlay.classList.contains("show")) return;
   overlay.classList.remove("show"); overlay.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   lastFocus?.focus?.();
 }
 overlay.addEventListener("click", (e) => {
-  if (e.target === overlay || e.target.closest("#mClose")) closeItem();
+  if (e.target === overlay || e.target.closest("#mClose")) return closeItem();
   const add = e.target.closest("#mAdd");
   if (add) { toggleBag(+add.dataset.id); openItem(+add.dataset.id); }
 });
@@ -711,36 +697,33 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeIte
 /* ---------- Order bag ---------- */
 function toggleBag(id) {
   const i = state.bag.indexOf(id);
-  if (i >= 0) { state.bag.splice(i, 1); toast("Removed from your order"); }
-  else { state.bag.push(id); toast(`${MENU[id].emoji} Added "${MENU[id].title}" to your order`); }
+  if (i >= 0) { state.bag.splice(i, 1); toast(`${icon("x")} Removed from your order`); }
+  else { state.bag.push(id); toast(`${icon("check")} Added "${esc(MENU[id].title)}"`); }
   renderBag(); renderGrid(); renderFeatured();
 }
 function renderBag() {
   $("#bagCount").textContent = state.bag.length;
   $("#bagList").innerHTML = state.bag.length ? state.bag.map((id) => {
-    const m = MENU[id];
-    return `<div class="bag-item"><span class="e">${m.emoji}</span><span class="t">${esc(m.title)}<small>${esc(m.where)}</small></span><button data-rm="${id}">Remove</button></div>`;
-  }).join("") : `<div class="empty"><div>🛍️</div>Your order is empty.<br>Add anything that catches your eye!</div>`;
+    const m = MENU[id], t = tone(m);
+    return `<div class="bag-item"><span class="e" style="background:${t.bg};color:${t.ink}">${icon(m.icon)}</span><span class="t">${esc(m.title)}<small>${esc(m.where)}</small></span><button data-rm="${id}">Remove</button></div>`;
+  }).join("") : `<div class="empty"><div class="big">${icon("bag")}</div>Your order is empty.<br>Add anything that catches your eye.</div>`;
   const items = state.bag.map((id) => `- ${MENU[id].title} (${MENU[id].where})`).join("\n");
-  const body = `Hi ${PROFILE.name},\n\nI checked out your website and would love to chat about:\n${items || "- (your experience!)"}\n\n`;
+  const body = `Hi ${PROFILE.name.split(" ")[0]},\n\nI checked out your website and would love to chat about:\n${items || "- (your experience!)"}\n\n`;
   $("#checkout").href = `mailto:${PROFILE.email}?subject=${encodeURIComponent("Hello from your website!")}&body=${encodeURIComponent(body)}`;
 }
 $("#bagList").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) toggleBag(+b.dataset.rm); });
-function openBag() { $("#drawer").classList.add("show"); $("#scrim").classList.add("show"); }
-function closeBag() { $("#drawer").classList.remove("show"); $("#scrim").classList.remove("show"); }
+const openBag = () => { $("#drawer").classList.add("show"); $("#scrim").classList.add("show"); };
+const closeBag = () => { $("#drawer").classList.remove("show"); $("#scrim").classList.remove("show"); };
 $("#bagBtn").addEventListener("click", openBag);
 $("#drawerClose").addEventListener("click", closeBag);
 $("#scrim").addEventListener("click", closeBag);
 
 let toastT;
-function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+function toast(html) {
+  const t = $("#toast"); t.innerHTML = html; t.classList.add("show");
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2000);
 }
 
-$("#browseBtn").addEventListener("click", () => document.getElementById("menu").scrollIntoView({ block: "start" }));
-
-/* ---------- Go! ---------- */
 applyProfile(); renderCats(); renderFeatured(); renderGrid(); renderBag();
 </script>
 </body>
